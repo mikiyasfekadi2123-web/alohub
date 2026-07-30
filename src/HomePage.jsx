@@ -250,6 +250,15 @@ export default function HomePage() {
   const [searchQuery, setSearchQuery] = useState("");
   const [hasSearched, setHasSearched] = useState(false);
   const [selectedRooms, setSelectedRooms] = useState({});
+  const [registrationForm, setRegistrationForm] = useState({
+    name: "",
+    email: "",
+    phone: "",
+    nationalId: "",
+    dob: "",
+    country: "",
+  });
+  const [registrationSubmitted, setRegistrationSubmitted] = useState(false);
 
   const filteredHotels = hotelsWithRooms.filter((hotel) => {
     const query = searchQuery.toLowerCase();
@@ -259,6 +268,18 @@ export default function HomePage() {
   const handleHotelSearchSubmit = (event) => {
     event.preventDefault();
     setHasSearched(true);
+  };
+
+  const handleRegistrationSubmit = (event) => {
+    event.preventDefault();
+    setRegistrationSubmitted(true);
+  };
+
+  const handleRegistrationChange = (field, value) => {
+    setRegistrationForm((prev) => ({
+      ...prev,
+      [field]: value,
+    }));
   };
 
   return (
@@ -275,9 +296,6 @@ export default function HomePage() {
           <div className="hero-actions">
             <a className="button primary" href="#search">
               Search hotels
-            </a>
-            <a className="button secondary" href="#owners">
-              Owner dashboard
             </a>
           </div>
         </div>
@@ -312,6 +330,86 @@ export default function HomePage() {
               <input type="text" placeholder="e.g. $30 - $120" />
             </label>
             <button type="submit">Search listings</button>
+          </form>
+        </div>
+      </section>
+
+      <section className="registration-panel" id="register">
+        <div className="search-panel-inner">
+          <h2>Customer registration</h2>
+          <p>Register once to book faster, save your details, and access your booking history.</p>
+          <form className="search-form" onSubmit={handleRegistrationSubmit}>
+            <label>
+              Full name
+              <input
+                type="text"
+                value={registrationForm.name}
+                onChange={(event) =>
+                  handleRegistrationChange("name", event.target.value)
+                }
+                placeholder="Your full name"
+              />
+            </label>
+            <label>
+              Email address
+              <input
+                type="email"
+                value={registrationForm.email}
+                onChange={(event) =>
+                  handleRegistrationChange("email", event.target.value)
+                }
+                placeholder="you@example.com"
+              />
+            </label>
+            <label>
+              Phone number
+              <input
+                type="tel"
+                value={registrationForm.phone}
+                onChange={(event) =>
+                  handleRegistrationChange("phone", event.target.value)
+                }
+                placeholder="+251 9XX XXX XXX"
+              />
+            </label>
+            <label>
+              National ID
+              <input
+                type="text"
+                value={registrationForm.nationalId}
+                onChange={(event) =>
+                  handleRegistrationChange("nationalId", event.target.value)
+                }
+                placeholder="ID number"
+              />
+            </label>
+            <label>
+              Date of birth
+              <input
+                type="date"
+                value={registrationForm.dob}
+                onChange={(event) =>
+                  handleRegistrationChange("dob", event.target.value)
+                }
+              />
+            </label>
+            <label>
+              Country
+              <input
+                type="text"
+                value={registrationForm.country}
+                onChange={(event) =>
+                  handleRegistrationChange("country", event.target.value)
+                }
+                placeholder="Country"
+              />
+            </label>
+            <button type="submit">Create account</button>
+            {registrationSubmitted && (
+              <div className="success-message">
+                Registration saved. You can now book a stay faster with AloHub.
+              </div>
+            )}
           </form>
         </div>
       </section>
@@ -430,19 +528,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="owner-section" id="owners">
-        <div>
-          <p className="eyebrow">Owner portal</p>
-          <h2>List your property with zero upfront costs.</h2>
-          <p>
-            Add rooms, manage availability, and only pay commission when a
-            booking completes.
-          </p>
-          <a className="button primary" href="#">
-            Get started
-          </a>
-        </div>
-      </section>
     </main>
   );
 }
