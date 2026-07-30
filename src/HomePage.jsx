@@ -273,8 +273,12 @@ export default function HomePage() {
           </p>
           <div className="discount-banner">{discountText}</div>
           <div className="hero-actions">
-            <a className="button primary" href="#search">Search hotels</a>
-            <a className="button secondary" href="#owners">Owner dashboard</a>
+            <a className="button primary" href="#search">
+              Search hotels
+            </a>
+            <a className="button secondary" href="#owners">
+              Owner dashboard
+            </a>
           </div>
         </div>
         <div className="hero-visual">
@@ -385,9 +389,12 @@ export default function HomePage() {
                       {selectedRooms[hotel.title] ? (
                         <div className="hotel-price-block">
                           <span>
-                            {hotel.rooms.find(
-                              (room) => room.label === selectedRooms[hotel.title]
-                            )?.price}
+                            {
+                              hotel.rooms.find(
+                                (room) =>
+                                  room.label === selectedRooms[hotel.title],
+                              )?.price
+                            }
                           </span>
                           <span className="discount-note">
                             2% online discount / cash back available
@@ -431,7 +438,9 @@ export default function HomePage() {
             Add rooms, manage availability, and only pay commission when a
             booking completes.
           </p>
-          <a className="button primary" href="#">Get started</a>
+          <a className="button primary" href="#">
+            Get started
+          </a>
         </div>
       </section>
     </main>
