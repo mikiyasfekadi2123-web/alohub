@@ -1,4 +1,4 @@
-"# alohub" 
+"# alohub"
 
 ## Local development
 
