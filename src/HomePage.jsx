@@ -337,7 +337,10 @@ export default function HomePage() {
       <section className="registration-panel" id="register">
         <div className="search-panel-inner">
           <h2>Customer registration</h2>
-          <p>Register once to book faster, save your details, and access your booking history.</p>
+          <p>
+            Register once to book faster, save your details, and access your
+            booking history.
+          </p>
           <form className="search-form" onSubmit={handleRegistrationSubmit}>
             <label>
               Full name
@@ -527,7 +530,6 @@ export default function HomePage() {
           ))}
         </div>
       </section>
-
     </main>
   );
 }
