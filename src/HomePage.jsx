@@ -246,7 +246,7 @@ const hotelsWithRooms = hotels.map((hotel) => ({
   rooms: roomCategories,
 }));
 
-export default function HomePage() {
+export default function HomePage({ onNavigateAbout }) {
   const [searchQuery, setSearchQuery] = useState("");
   const [hasSearched, setHasSearched] = useState(false);
   const [selectedRooms, setSelectedRooms] = useState({});
@@ -297,6 +297,9 @@ export default function HomePage() {
             <a className="button primary" href="#search">
               Search hotels
             </a>
+            <button type="button" className="button secondary" onClick={onNavigateAbout}>
+              Learn about AloHub
+            </button>
           </div>
         </div>
         <div className="hero-visual">
