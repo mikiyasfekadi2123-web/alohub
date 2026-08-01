@@ -2,37 +2,37 @@ import React from "react";
 
 const highlights = [
   {
-    title: "Zero upfront listing cost",
+    title: "Advanced search and filters",
     description:
-      "Hotel owners can showcase their property without paying for expensive software setup or marketing fees.",
+      "Guests can search by location, price range, star rating, and amenities to find the right stay in seconds.",
   },
   {
-    title: "Low 10% commission",
+    title: "Low 2% commission",
     description:
-      "We keep the model simple: owners pay only a low 10% commission on completed bookings, making growth affordable.",
+      "Hotel owners pay only a low 2% commission on successful bookings, with no upfront software or marketing fees.",
   },
   {
-    title: "Trusted traveler experience",
+    title: "Interactive map discovery",
     description:
-      "Guests can compare stays, check amenities, and book confidently from one centralized platform.",
+      "Travelers can explore nearby listings visually and compare properties with a simple map-based experience.",
   },
 ];
 
 const steps = [
   {
-    title: "List your property",
+    title: "Discover stays",
     description:
-      "Register your hotel, add room details, pricing, and availability in a few steps.",
+      "Travelers browse curated hotels, compare room options, and view details from one central platform.",
   },
   {
-    title: "Receive bookings",
+    title: "Book with confidence",
     description:
-      "Travelers discover your listing through search, map view, and featured promotions.",
+      "Guests select dates, review availability, and complete reservations through a smooth booking flow.",
   },
   {
-    title: "Pay only on success",
+    title: "Grow with AloHub",
     description:
-      "AloHub charges a low 10% commission only when a booking is completed successfully.",
+      "Owners list properties, manage rates, and track bookings while paying a simple 2% commission on completed stays.",
   },
 ];
 
@@ -68,12 +68,10 @@ export default function AboutPage({ onNavigateHome }) {
     <main className="about-page">
       <section className="about-hero">
         <p className="eyebrow">About AloHub</p>
-        <h1>
-          Connecting travelers and hotel owners through one smart platform.
-        </h1>
+        <h1>A smarter way to discover, compare, and book hotels.</h1>
         <p className="hero-text">
-          AloHub brings accommodations, pricing, and booking details together in
-          one place so guests can discover stays quickly and owners can grow
+          AloHub brings hotel discovery, booking, and owner tools together in one
+          place so travelers can find the right stay fast and hoteliers can grow
           without heavy upfront costs.
         </p>
         <div className="hero-actions">
@@ -89,18 +87,19 @@ export default function AboutPage({ onNavigateHome }) {
 
       <section className="about-grid">
         <article className="about-card feature-card">
-          <h2>Why AloHub exists</h2>
+          <h2>Core features</h2>
           <p>
-            We help travelers avoid scattered listings and help hotels reach new
-            guests without the burden of costly digital marketing campaigns.
+            AloHub combines advanced search, interactive maps, and a simple
+            booking experience so users can move from discovery to reservation in
+            just a few steps.
           </p>
           <div className="commission-pill">
-            Low 10% commission on completed bookings
+            Low 2% commission on completed bookings
           </div>
         </article>
 
         <article className="about-card feature-card">
-          <h2>What makes us different</h2>
+          <h2>Why hotels choose AloHub</h2>
           <ul className="about-list">
             {highlights.map((item) => (
               <li key={item.title}>
