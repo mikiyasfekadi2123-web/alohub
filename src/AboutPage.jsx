@@ -70,9 +70,9 @@ export default function AboutPage({ onNavigateHome }) {
         <p className="eyebrow">About AloHub</p>
         <h1>A smarter way to discover, compare, and book hotels.</h1>
         <p className="hero-text">
-          AloHub brings hotel discovery, booking, and owner tools together in one
-          place so travelers can find the right stay fast and hoteliers can grow
-          without heavy upfront costs.
+          AloHub brings hotel discovery, booking, and owner tools together in
+          one place so travelers can find the right stay fast and hoteliers can
+          grow without heavy upfront costs.
         </p>
         <div className="hero-actions">
           <button
@@ -90,8 +90,8 @@ export default function AboutPage({ onNavigateHome }) {
           <h2>Core features</h2>
           <p>
             AloHub combines advanced search, interactive maps, and a simple
-            booking experience so users can move from discovery to reservation in
-            just a few steps.
+            booking experience so users can move from discovery to reservation
+            in just a few steps.
           </p>
           <div className="commission-pill">
             Low 2% commission on completed bookings
