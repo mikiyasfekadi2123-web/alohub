@@ -246,7 +246,11 @@ const hotelsWithRooms = hotels.map((hotel) => ({
   rooms: roomCategories,
 }));
 
-export default function HomePage({ onNavigateAbout, onNavigateContact, onNavigateSpecial }) {
+export default function HomePage({
+  onNavigateAbout,
+  onNavigateContact,
+  onNavigateSpecial,
+}) {
   const [searchQuery, setSearchQuery] = useState("");
   const [hasSearched, setHasSearched] = useState(false);
   const [selectedRooms, setSelectedRooms] = useState({});

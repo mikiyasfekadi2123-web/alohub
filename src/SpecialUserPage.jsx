@@ -3,19 +3,22 @@ import React, { useState } from "react";
 const rideOptions = [
   {
     title: "Airport pickup",
-    description: "A hotel-arranged vehicle welcomes you at the terminal and takes you directly to your stay.",
+    description:
+      "A hotel-arranged vehicle welcomes you at the terminal and takes you directly to your stay.",
     vehicle: "Sedan / SUV",
     timing: "Instant pickup",
   },
   {
     title: "City transfer",
-    description: "Travel from the hotel to business districts, restaurants, or conference venues in comfort.",
+    description:
+      "Travel from the hotel to business districts, restaurants, or conference venues in comfort.",
     vehicle: "Premium van",
     timing: "Flexible scheduling",
   },
   {
     title: "Hotel-to-hotel shuttle",
-    description: "Move between partner properties or travel hubs with a reliable shuttle package.",
+    description:
+      "Move between partner properties or travel hubs with a reliable shuttle package.",
     vehicle: "Shared shuttle",
     timing: "Daily departures",
   },
@@ -59,10 +62,18 @@ export default function SpecialUserPage({ onNavigateHome, onNavigateContact }) {
           one smooth flow.
         </p>
         <div className="hero-actions">
-          <button type="button" className="button primary" onClick={onNavigateHome}>
+          <button
+            type="button"
+            className="button primary"
+            onClick={onNavigateHome}
+          >
             Back to home
           </button>
-          <button type="button" className="button secondary" onClick={onNavigateContact}>
+          <button
+            type="button"
+            className="button secondary"
+            onClick={onNavigateContact}
+          >
             Contact support
           </button>
         </div>
@@ -80,15 +91,23 @@ export default function SpecialUserPage({ onNavigateHome, onNavigateContact }) {
           <ul className="about-list">
             <li>
               <strong>Door-to-door transfer</strong>
-              <span>Hotel drivers meet guests and take them straight to the property.</span>
+              <span>
+                Hotel drivers meet guests and take them straight to the
+                property.
+              </span>
             </li>
             <li>
               <strong>Vehicle choices</strong>
-              <span>Choose from sedans, SUVs, vans, or shuttle options depending on group size.</span>
+              <span>
+                Choose from sedans, SUVs, vans, or shuttle options depending on
+                group size.
+              </span>
             </li>
             <li>
               <strong>Trip-ready convenience</strong>
-              <span>Book the ride with the stay so travel plans stay coordinated.</span>
+              <span>
+                Book the ride with the stay so travel plans stay coordinated.
+              </span>
             </li>
           </ul>
         </article>
@@ -121,7 +140,10 @@ export default function SpecialUserPage({ onNavigateHome, onNavigateContact }) {
 
       <section className="special-form-card feature-card">
         <h2>Request a hotel ride</h2>
-        <p>Tell us your arrival details and the hotel will confirm the ride for you.</p>
+        <p>
+          Tell us your arrival details and the hotel will confirm the ride for
+          you.
+        </p>
         <form className="special-form" onSubmit={handleSubmit}>
           <label>
             Traveler name
@@ -158,7 +180,11 @@ export default function SpecialUserPage({ onNavigateHome, onNavigateContact }) {
           </label>
           <label>
             Preferred vehicle
-            <select name="vehicle" value={formData.vehicle} onChange={handleChange}>
+            <select
+              name="vehicle"
+              value={formData.vehicle}
+              onChange={handleChange}
+            >
               <option value="Sedan">Sedan</option>
               <option value="SUV">SUV</option>
               <option value="Van">Van</option>
@@ -180,7 +206,8 @@ export default function SpecialUserPage({ onNavigateHome, onNavigateContact }) {
           </button>
           {submitted ? (
             <div className="success-message">
-              Your ride request has been prepared. The hotel team will contact you shortly.
+              Your ride request has been prepared. The hotel team will contact
+              you shortly.
             </div>
           ) : null}
         </form>
