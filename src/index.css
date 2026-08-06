@@ -314,7 +314,9 @@ button {
     grid-template-columns: 1fr;
   }
 
-  .about-grid {
+  .about-grid,
+  .contact-grid,
+  .special-grid {
     grid-template-columns: 1fr;
   }
 }
@@ -485,6 +487,96 @@ button {
   margin-top: 0;
 }
 
+.contact-page,
+.about-page {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem 4rem;
+}
+
+.contact-hero,
+.about-hero {
+  background: linear-gradient(
+    135deg,
+    rgba(22, 25, 48, 0.98) 0%,
+    rgba(29, 35, 66, 0.96) 100%
+  );
+  border: 1px solid rgba(212, 175, 55, 0.2);
+  border-radius: 32px;
+  padding: 2.5rem;
+  box-shadow: var(--shadow);
+  margin-bottom: 2rem;
+}
+
+.contact-hero h1,
+.about-hero h1 {
+  margin: 0 0 1rem;
+  font-size: clamp(2rem, 3vw, 3rem);
+  line-height: 1.1;
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.contact-card {
+  min-height: 100%;
+}
+
+.contact-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 1rem;
+}
+
+.contact-list li {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  padding-bottom: 0.8rem;
+  border-bottom: 1px solid rgba(212, 175, 55, 0.14);
+}
+
+.contact-list li:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.contact-form {
+  display: grid;
+  gap: 1rem;
+}
+
+.contact-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  padding: 0.95rem 1rem;
+  border-radius: 16px;
+  border: 1px solid rgba(212, 175, 55, 0.22);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text);
+}
+
+.contact-form textarea {
+  resize: vertical;
+}
+
+.full-width {
+  width: 100%;
+}
+
 .about-footer {
   margin-top: 1.5rem;
   padding: 1.25rem 1.5rem;
@@ -537,6 +629,144 @@ button {
   stroke-width: 1.2;
   stroke-linecap: round;
   stroke-linejoin: round;
+}
+
+.special-page {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem 4rem;
+}
+
+.special-hero {
+  background: linear-gradient(135deg, rgba(22, 25, 48, 0.98) 0%, rgba(29, 35, 66, 0.96) 100%);
+  border: 1px solid rgba(212, 175, 55, 0.2);
+  border-radius: 32px;
+  padding: 2.5rem;
+  box-shadow: var(--shadow);
+  margin-bottom: 2rem;
+}
+
+.special-hero h1 {
+  margin: 0 0 1rem;
+  font-size: clamp(2rem, 3vw, 3rem);
+  line-height: 1.1;
+}
+
+.special-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.special-card {
+  min-height: 100%;
+}
+
+.special-pill {
+  display: inline-flex;
+  margin-bottom: 1rem;
+  padding: 0.75rem 0.95rem;
+  border-radius: 999px;
+  background: rgba(212, 175, 55, 0.16);
+  border: 1px solid rgba(212, 175, 55, 0.24);
+  color: var(--primary);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.78rem;
+}
+
+.ride-options {
+  display: grid;
+  gap: 1rem;
+}
+
+.ride-option-card {
+  padding: 1rem 1.1rem;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(212, 175, 55, 0.16);
+}
+
+.ride-option-card h3 {
+  margin: 0 0 0.5rem;
+}
+
+.ride-option-card p {
+  margin: 0 0 0.7rem;
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+.ride-option-card span,
+.ride-option-card small {
+  display: block;
+  color: var(--primary);
+  font-weight: 700;
+}
+
+.ride-option-card small {
+  margin-top: 0.3rem;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.special-steps {
+  background: rgba(24, 27, 49, 0.95);
+  border: 1px solid rgba(212, 175, 55, 0.18);
+  border-radius: 28px;
+  padding: 2rem;
+  box-shadow: var(--shadow);
+  margin-bottom: 2rem;
+}
+
+.partner-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.partner-item {
+  padding: 1rem 1.15rem;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text);
+  border: 1px solid rgba(212, 175, 55, 0.16);
+}
+
+.special-form-card {
+  padding: 2rem;
+}
+
+.special-form {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1.25rem;
+}
+
+.special-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.special-form input,
+.special-form textarea,
+.special-form select {
+  width: 100%;
+  padding: 0.95rem 1rem;
+  border-radius: 16px;
+  border: 1px solid rgba(212, 175, 55, 0.22);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text);
+}
+
+.special-form textarea {
+  resize: vertical;
 }
 
 .hotel-card {

@@ -63,7 +63,7 @@ function InstagramIcon() {
   );
 }
 
-export default function AboutPage({ onNavigateHome }) {
+export default function AboutPage({ onNavigateHome, onNavigateContact }) {
   return (
     <main className="about-page">
       <section className="about-hero">
@@ -81,6 +81,13 @@ export default function AboutPage({ onNavigateHome }) {
             onClick={onNavigateHome}
           >
             Back to home
+          </button>
+          <button
+            type="button"
+            className="button secondary"
+            onClick={onNavigateContact}
+          >
+            Contact us
           </button>
         </div>
       </section>
