@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { getRideEstimateFromLocation } from "./locationUtils";
 
 const features = [
   {
@@ -43,6 +44,33 @@ const roomCategories = [
     label: "Suite",
     description: "Spacious suite with lounge and premium service",
     price: "$210/night",
+  },
+];
+
+const ridePackages = [
+  {
+    title: "No ride",
+    description: "No transport add-on",
+    price: "$0",
+    priceValue: 0,
+  },
+  {
+    title: "Airport pickup",
+    description: "Hotel-arranged airport pickup",
+    price: "+$18",
+    priceValue: 18,
+  },
+  {
+    title: "City transfer",
+    description: "Comfortable ride to city landmarks",
+    price: "+$25",
+    priceValue: 25,
+  },
+  {
+    title: "Hotel shuttle",
+    description: "Shared shuttle across partner routes",
+    price: "+$14",
+    priceValue: 14,
   },
 ];
 
@@ -238,6 +266,149 @@ const hotels = [
   },
 ];
 
+const countryOptions = [{ value: "ethiopia", label: "Ethiopia" }];
+
+const regionOptions = [
+  { value: "all", label: "All regions" },
+  { value: "addis-ababa", label: "Addis Ababa" },
+  { value: "afar", label: "Afar" },
+  { value: "amhara", label: "Amhara" },
+  { value: "benishangul", label: "Benishangul-Gumuz" },
+  { value: "dire-dawa", label: "Dire Dawa" },
+  { value: "gambela", label: "Gambela" },
+  { value: "harari", label: "Harari" },
+  { value: "oromia", label: "Oromia" },
+  { value: "somali", label: "Somali" },
+  { value: "south", label: "South Ethiopia" },
+  { value: "tigray", label: "Tigray" },
+  { value: "sidama", label: "Sidama" },
+];
+
+const regionHotelMap = {
+  "addis-ababa": [
+    "Skyline Residence",
+    "Garden Park Suites",
+    "Golden Plaza Hotel",
+    "Aurora Palace",
+    "Regency Towers",
+    "Pearl Avenue Suites",
+  ],
+  afar: ["Sunset Bay Escape", "Beachside Horizon", "Noble Crest Hotel"],
+  amhara: [
+    "Regal Heights",
+    "Empire Suites",
+    "Noble Crest Hotel",
+    "Amber Orchid",
+    "Sunset Bay Escape",
+  ],
+  benishangul: ["City Center Loft", "Willow Charm House", "Velvet Garden Inn"],
+  "dire-dawa": [
+    "Golden Plaza Hotel",
+    "Metro Garden Hotel",
+    "Pearl Avenue Suites",
+  ],
+  gambela: ["Lakeview Inn", "Garden Park Suites", "Crown Plaza Retreat"],
+  harari: ["Aurora Palace", "Regency Towers", "Palace View Hotel"],
+  oromia: [
+    "Lakeview Inn",
+    "The Gilded Birch",
+    "Metro Garden Hotel",
+    "Crown Plaza Retreat",
+    "Willow Charm House",
+    "Harborview Suites",
+  ],
+  somali: ["Palace View Hotel", "Harborview Suites", "Crown Plaza Retreat"],
+  south: ["The Gilded Birch", "Amber Orchid", "Skyline Residence"],
+  tigray: [
+    "Beachside Horizon",
+    "City Center Loft",
+    "Velvet Garden Inn",
+    "Palace View Hotel",
+  ],
+  sidama: ["Garden Park Suites", "Lakeview Inn", "Golden Plaza Hotel"],
+};
+
+const regionSpotlights = {
+  all: {
+    title: "Explore Ethiopia’s best hotel regions",
+    description:
+      "Choose a region to discover travel-ready hotels near business hubs, heritage towns, and scenic destinations.",
+    highlights: ["Business districts", "Historic towns", "Scenic retreats"],
+  },
+  "addis-ababa": {
+    title: "Addis Ababa stays",
+    description:
+      "Ideal for business travel, city tours, and fast access to airports, embassies, and conference areas.",
+    highlights: ["Airport access", "Business hotels", "City nightlife"],
+  },
+  oromia: {
+    title: "Oromia destinations",
+    description:
+      "Great for travelers seeking a mix of culture, green landscapes, and comfortable city stays.",
+    highlights: ["Cultural routes", "Green escapes", "Family stays"],
+  },
+  amhara: {
+    title: "Amhara hospitality",
+    description:
+      "Perfect for heritage travelers who want scenic stays and relaxed, high-value hotel options.",
+    highlights: ["Heritage sites", "Lake views", "Relaxing stays"],
+  },
+  tigray: {
+    title: "Tigray travel picks",
+    description:
+      "A strong choice for visitors looking for calm, modern hotels with easy regional access.",
+    highlights: ["Modern stays", "Regional access", "Quiet retreats"],
+  },
+  sidama: {
+    title: "Sidama retreats",
+    description:
+      "Discover boutique and scenic lodging options in a peaceful, nature-rich destination.",
+    highlights: ["Nature views", "Boutique hotels", "Calm getaways"],
+  },
+  afar: {
+    title: "Afar adventure stays",
+    description:
+      "A strong fit for travelers heading to remote regions and scenic desert routes.",
+    highlights: ["Desert routes", "Scenic lodges", "Roadside comfort"],
+  },
+  benishangul: {
+    title: "Benishangul-Gumuz stays",
+    description:
+      "Great for visitors looking for practical, comfortable stays in a growing regional hub.",
+    highlights: ["Regional access", "Modern comfort", "Local hospitality"],
+  },
+  "dire-dawa": {
+    title: "Dire Dawa city stays",
+    description:
+      "Ideal for travelers wanting busy-city convenience, easy transport, and dependable hotels.",
+    highlights: ["Urban access", "Business-ready", "Easy transfers"],
+  },
+  gambela: {
+    title: "Gambela river stays",
+    description:
+      "Perfect for nature-focused travel and practical stops near transit routes.",
+    highlights: ["River access", "Nature stays", "Flexible transfers"],
+  },
+  harari: {
+    title: "Harari hospitality",
+    description:
+      "A welcoming destination for travelers who want local culture and comfortable city hotels.",
+    highlights: ["Local culture", "City hotels", "Short stays"],
+  },
+  somali: {
+    title: "Somali region stays",
+    description:
+      "Choose well-positioned hotels for regional travel and long-distance journeys.",
+    highlights: ["Route stops", "Large rooms", "Reliable stays"],
+  },
+  south: {
+    title: "South Ethiopia retreats",
+    description:
+      "A scenic option for travelers who want modern hotel comfort and regional access.",
+    highlights: ["Scenic routes", "Comfortable stays", "Local guides"],
+  },
+};
+
 const discountText =
   "Book on AloHub and get 2% cash back or an online discount on every reservation.";
 
@@ -252,8 +423,11 @@ export default function HomePage({
   onNavigateSpecial,
 }) {
   const [searchQuery, setSearchQuery] = useState("");
-  const [hasSearched, setHasSearched] = useState(false);
+  const [selectedCountry, setSelectedCountry] = useState("ethiopia");
+  const [selectedRegion, setSelectedRegion] = useState("all");
   const [selectedRooms, setSelectedRooms] = useState({});
+  const [selectedRides, setSelectedRides] = useState({});
+  const [rideDetailsByHotel, setRideDetailsByHotel] = useState({});
   const [registrationForm, setRegistrationForm] = useState({
     name: "",
     email: "",
@@ -263,16 +437,24 @@ export default function HomePage({
     country: "",
   });
   const [registrationSubmitted, setRegistrationSubmitted] = useState(false);
+  const [reservationMessages, setReservationMessages] = useState({});
 
   const filteredHotels = hotelsWithRooms.filter((hotel) => {
-    const query = searchQuery.toLowerCase();
-    return hotel.title.toLowerCase().includes(query);
+    const query = searchQuery.trim().toLowerCase();
+    const matchesQuery =
+      !query ||
+      hotel.title.toLowerCase().includes(query) ||
+      hotel.description.toLowerCase().includes(query);
+    const matchesCountry = selectedCountry === "ethiopia";
+    const matchesRegion =
+      selectedRegion === "all" ||
+      regionHotelMap[selectedRegion]?.includes(hotel.title);
+
+    return matchesQuery && matchesCountry && matchesRegion;
   });
 
-  const handleHotelSearchSubmit = (event) => {
-    event.preventDefault();
-    setHasSearched(true);
-  };
+  const currentRegionSpotlight =
+    regionSpotlights[selectedRegion] || regionSpotlights.all;
 
   const handleRegistrationSubmit = (event) => {
     event.preventDefault();
@@ -284,6 +466,75 @@ export default function HomePage({
       ...prev,
       [field]: value,
     }));
+  };
+
+  const parseRoomPrice = (priceLabel) =>
+    Number.parseInt(priceLabel.replace(/\D/g, ""), 10) || 0;
+
+  const getSelectedRoomPrice = (hotel) => {
+    const selectedRoom = selectedRooms[hotel.title];
+    const room = hotel.rooms.find((entry) => entry.label === selectedRoom);
+    return room ? parseRoomPrice(room.price) : 0;
+  };
+
+  const getSelectedRidePrice = (hotelTitle) => {
+    const selectedRide = selectedRides[hotelTitle];
+    const ride = ridePackages.find((entry) => entry.title === selectedRide);
+    return ride ? ride.priceValue : 0;
+  };
+
+  const updateRideDetail = (hotelTitle, field, value) => {
+    setRideDetailsByHotel((prev) => ({
+      ...prev,
+      [hotelTitle]: {
+        ...(prev[hotelTitle] || {}),
+        [field]: value,
+      },
+    }));
+  };
+
+  const getRideEstimate = (hotelTitle) => {
+    const rideDetails = rideDetailsByHotel[hotelTitle] || {};
+    const estimate = getRideEstimateFromLocation(
+      hotelTitle,
+      rideDetails.pickup || "",
+    );
+
+    const manualDistance = Number(rideDetails.distanceKm);
+    const manualTravelTime = Number(rideDetails.travelTime);
+
+    return {
+      ...estimate,
+      distanceKm: manualDistance || estimate.distanceKm,
+      travelTime: manualTravelTime || estimate.travelTime,
+      timeFare: (manualTravelTime || estimate.travelTime) * 2,
+      distanceFare: (manualDistance || estimate.distanceKm) * 30,
+      totalFare:
+        120 +
+        (manualTravelTime || estimate.travelTime) * 2 +
+        (manualDistance || estimate.distanceKm) * 30,
+    };
+  };
+
+  const getTotalPrice = (hotel) =>
+    getSelectedRoomPrice(hotel) + getSelectedRidePrice(hotel.title);
+
+  const handleReserveStay = (hotelTitle, hotel) => {
+    const selectedRoom = selectedRooms[hotelTitle];
+    const selectedRide = selectedRides[hotelTitle] || "No ride";
+    if (!selectedRoom) {
+      setReservationMessages((prev) => ({
+        ...prev,
+        [hotelTitle]: `Choose a room type for ${hotel.title} before reserving.`,
+      }));
+      return;
+    }
+
+    setReservationMessages((prev) => ({
+      ...prev,
+      [hotelTitle]: `${hotel.title} reserved with ${selectedRide} for $${getTotalPrice(hotel)}/night.`,
+    }));
+    onNavigateSpecial();
   };
 
   return (
@@ -450,7 +701,40 @@ export default function HomePage({
             <span>Free cancellation</span>
           </div>
         </div>
-        <form className="hotel-search-row" onSubmit={handleHotelSearchSubmit}>
+        <form
+          className="hotel-search-row"
+          onSubmit={(event) => event.preventDefault()}
+        >
+          <div className="location-filter-row">
+            <label className="hotel-search-label">
+              <span>Country</span>
+              <select
+                className="location-filter-select"
+                value={selectedCountry}
+                onChange={(event) => setSelectedCountry(event.target.value)}
+              >
+                {countryOptions.map((country) => (
+                  <option key={country.value} value={country.value}>
+                    {country.label}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <label className="hotel-search-label">
+              <span>Region</span>
+              <select
+                className="location-filter-select"
+                value={selectedRegion}
+                onChange={(event) => setSelectedRegion(event.target.value)}
+              >
+                {regionOptions.map((region) => (
+                  <option key={region.value} value={region.value}>
+                    {region.label}
+                  </option>
+                ))}
+              </select>
+            </label>
+          </div>
           <label className="hotel-search-label">
             <span>Search hotels by name</span>
             <input
@@ -458,81 +742,188 @@ export default function HomePage({
               type="search"
               value={searchQuery}
               onChange={(event) => setSearchQuery(event.target.value)}
-              placeholder="Enter hotel name"
+              placeholder="Enter hotel name or keyword"
             />
           </label>
-          <button className="button primary hotel-search-button" type="submit">
-            Search hotels
-          </button>
         </form>
+        <section className="region-spotlight">
+          <div>
+            <p className="eyebrow">Region spotlight</p>
+            <h3>{currentRegionSpotlight.title}</h3>
+            <p>{currentRegionSpotlight.description}</p>
+          </div>
+          <div className="region-highlight-list">
+            {currentRegionSpotlight.highlights.map((highlight) => (
+              <span key={highlight} className="region-highlight-pill">
+                {highlight}
+              </span>
+            ))}
+          </div>
+        </section>
         <div className="hotel-cards">
-          {hasSearched ? (
-            filteredHotels.length === 0 ? (
-              <div className="no-results">No hotels match that name.</div>
-            ) : (
-              filteredHotels.map((hotel) => (
-                <article key={hotel.title} className="hotel-card">
-                  <div
-                    className="hotel-card-image"
-                    style={{ backgroundImage: `url(${hotel.image})` }}
-                  >
-                    <span>{hotel.type}</span>
-                  </div>
-                  <div className="hotel-card-body">
-                    <p className="hotel-type">{hotel.type}</p>
-                    <h3>{hotel.title}</h3>
-                    <p>{hotel.description}</p>
-                    <div className="hotel-room-categories">
-                      {hotel.rooms.map((room) => {
-                        const selectedRoom = selectedRooms[hotel.title];
-                        const isSelected = selectedRoom === room.label;
-                        return (
-                          <button
-                            key={room.label}
-                            type="button"
-                            className={`room-chip ${isSelected ? "selected" : ""}`}
-                            onClick={() =>
-                              setSelectedRooms((prev) => ({
-                                ...prev,
-                                [hotel.title]: room.label,
-                              }))
-                            }
-                          >
-                            {room.label}
-                          </button>
-                        );
-                      })}
-                    </div>
-                    <div className="hotel-card-footer">
-                      <span>{hotel.rating}</span>
-                      {selectedRooms[hotel.title] ? (
-                        <div className="hotel-price-block">
-                          <span>
-                            {
-                              hotel.rooms.find(
-                                (room) =>
-                                  room.label === selectedRooms[hotel.title],
-                              )?.price
-                            }
-                          </span>
-                          <span className="discount-note">
-                            2% online discount / cash back available
-                          </span>
-                        </div>
-                      ) : (
-                        <span className="select-room-hint">
-                          Select a category to see price
-                        </span>
-                      )}
-                    </div>
-                  </div>
-                </article>
-              ))
-            )
+          {filteredHotels.length === 0 ? (
+            <div className="no-results">No hotels match that name.</div>
           ) : (
-            <div className="no-results">
-              Enter a hotel name and click search to view matching listings.
-            </div>
+            filteredHotels.map((hotel) => (
+              <article key={hotel.title} className="hotel-card">
+                <div
+                  className="hotel-card-image"
+                  style={{ backgroundImage: `url(${hotel.image})` }}
+                >
+                  <span>{hotel.type}</span>
+                </div>
+                <div className="hotel-card-body">
+                  <p className="hotel-type">{hotel.type}</p>
+                  <h3>{hotel.title}</h3>
+                  <p>{hotel.description}</p>
+                  <div className="hotel-room-categories">
+                    {hotel.rooms.map((room) => {
+                      const selectedRoom = selectedRooms[hotel.title];
+                      const isSelected = selectedRoom === room.label;
+                      return (
+                        <button
+                          key={room.label}
+                          type="button"
+                          className={`room-chip ${isSelected ? "selected" : ""}`}
+                          onClick={() =>
+                            setSelectedRooms((prev) => ({
+                              ...prev,
+                              [hotel.title]: room.label,
+                            }))
+                          }
+                        >
+                          {room.label}
+                        </button>
+                      );
+                    })}
+                  </div>
+                  <label className="ride-select-label">
+                    <span>Ride service</span>
+                    <select
+                      className="ride-select"
+                      value={selectedRides[hotel.title] || "No ride"}
+                      onChange={(event) =>
+                        setSelectedRides((prev) => ({
+                          ...prev,
+                          [hotel.title]: event.target.value,
+                        }))
+                      }
+                    >
+                      {ridePackages.map((ride) => (
+                        <option key={ride.title} value={ride.title}>
+                          {ride.title} {ride.price}
+                        </option>
+                      ))}
+                    </select>
+                  </label>
+                  <label className="ride-select-label">
+                    <span>Pickup location</span>
+                    <input
+                      className="ride-select"
+                      value={rideDetailsByHotel[hotel.title]?.pickup || ""}
+                      onChange={(event) =>
+                        updateRideDetail(
+                          hotel.title,
+                          "pickup",
+                          event.target.value,
+                        )
+                      }
+                      placeholder="Airport, station, or hotel gate"
+                    />
+                  </label>
+                  <div className="ride-calc-grid">
+                    <label className="ride-input-inline">
+                      <span>Travel time (min)</span>
+                      <input
+                        type="number"
+                        min="0"
+                        value={
+                          rideDetailsByHotel[hotel.title]?.travelTime || ""
+                        }
+                        onChange={(event) =>
+                          updateRideDetail(
+                            hotel.title,
+                            "travelTime",
+                            event.target.value,
+                          )
+                        }
+                      />
+                    </label>
+                    <label className="ride-input-inline">
+                      <span>Distance (km)</span>
+                      <input
+                        type="number"
+                        min="0"
+                        step="0.5"
+                        value={
+                          rideDetailsByHotel[hotel.title]?.distanceKm || ""
+                        }
+                        onChange={(event) =>
+                          updateRideDetail(
+                            hotel.title,
+                            "distanceKm",
+                            event.target.value,
+                          )
+                        }
+                      />
+                    </label>
+                  </div>
+                  <div className="ride-price-summary">
+                    <span>Base fare: 120 birr</span>
+                    <span>
+                      Travel time: {getRideEstimate(hotel.title).timeFare} birr
+                    </span>
+                    <span>
+                      Distance: {getRideEstimate(hotel.title).distanceFare} birr
+                    </span>
+                    <strong>
+                      Estimated ride price:{" "}
+                      {getRideEstimate(hotel.title).totalFare} birr
+                    </strong>
+                    <small>
+                      Room service selected:{" "}
+                      {selectedRooms[hotel.title] || "Choose a room"}
+                    </small>
+                  </div>
+                  <div className="hotel-card-footer">
+                    <span>{hotel.rating}</span>
+                    {selectedRooms[hotel.title] ? (
+                      <div className="hotel-price-block">
+                        <span>
+                          {
+                            hotel.rooms.find(
+                              (room) =>
+                                room.label === selectedRooms[hotel.title],
+                            )?.price
+                          }
+                        </span>
+                        <span className="discount-note">
+                          Ride add-on {selectedRides[hotel.title] || "No ride"}{" "}
+                          · total ${getTotalPrice(hotel)}/night
+                        </span>
+                      </div>
+                    ) : (
+                      <span className="select-room-hint">
+                        Select a category to see price
+                      </span>
+                    )}
+                  </div>
+                  <button
+                    type="button"
+                    className="hotel-card-button"
+                    onClick={() => handleReserveStay(hotel.title, hotel)}
+                    disabled={!selectedRooms[hotel.title]}
+                  >
+                    Reserve stay with ride
+                  </button>
+                  {reservationMessages[hotel.title] ? (
+                    <div className="success-message">
+                      {reservationMessages[hotel.title]}
+                    </div>
+                  ) : null}
+                </div>
+              </article>
+            ))
           )}
         </div>
       </section>

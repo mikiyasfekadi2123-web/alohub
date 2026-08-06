@@ -357,6 +357,73 @@ button {
   color: var(--muted);
 }
 
+.location-filter-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.location-filter-row .hotel-search-label span {
+  color: #111318;
+}
+
+.location-filter-select {
+  width: 100%;
+  padding: 0.95rem 1rem;
+  border-radius: 16px;
+  border: 1px solid rgba(212, 175, 55, 0.22);
+  background: #ffffff;
+  color: #111318;
+}
+
+.location-filter-select option {
+  color: #111318;
+}
+
+.region-spotlight {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.25rem 1.4rem;
+  margin-bottom: 1.25rem;
+  border-radius: 22px;
+  background: linear-gradient(
+    135deg,
+    rgba(212, 175, 55, 0.18),
+    rgba(255, 255, 255, 0.06)
+  );
+  border: 1px solid rgba(212, 175, 55, 0.18);
+}
+
+.region-spotlight h3 {
+  margin: 0.25rem 0 0.45rem;
+}
+
+.region-spotlight p {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+.region-highlight-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.region-highlight-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.55rem 0.8rem;
+  border-radius: 999px;
+  background: rgba(17, 19, 24, 0.86);
+  color: #f9e8c0;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
 .no-results {
   padding: 2rem;
   border-radius: 24px;
@@ -771,6 +838,161 @@ button {
 
 .special-form textarea {
   resize: vertical;
+}
+
+.ride-select-label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  font-weight: 600;
+  color: var(--text);
+  margin: 1rem 0;
+}
+
+.ride-calc-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.ride-input-inline {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.ride-input-inline input {
+  width: 100%;
+  padding: 0.8rem 0.95rem;
+  border-radius: 14px;
+  border: 1px solid rgba(212, 175, 55, 0.22);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text);
+}
+
+.ride-price-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  padding: 0.9rem 1rem;
+  border-radius: 16px;
+  background: rgba(212, 175, 55, 0.12);
+  border: 1px solid rgba(212, 175, 55, 0.2);
+  margin-top: 0.75rem;
+}
+
+.ride-price-summary span,
+.ride-price-summary small {
+  color: var(--muted);
+}
+
+.ride-price-summary strong {
+  color: var(--text);
+}
+
+.ride-select {
+  width: 100%;
+  padding: 0.8rem 0.95rem;
+  border-radius: 14px;
+  border: 1px solid rgba(212, 175, 55, 0.22);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text);
+}
+
+.ride-bundle {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 0.9rem 1rem;
+  border-radius: 16px;
+  background: rgba(212, 175, 55, 0.12);
+  border: 1px solid rgba(212, 175, 55, 0.2);
+  margin-top: 0.75rem;
+}
+
+.ride-bundle span {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.ride-bundle strong {
+  color: var(--text);
+}
+
+.special-hotel-list {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1.25rem;
+}
+
+.special-hotel-card {
+  padding: 1.25rem;
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(212, 175, 55, 0.16);
+}
+
+.special-hotel-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.special-hotel-top h3 {
+  margin: 0.2rem 0 0.45rem;
+}
+
+.special-hotel-top p {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+.special-hotel-price {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.3rem;
+  text-align: right;
+  color: var(--primary);
+  font-weight: 700;
+}
+
+.special-hotel-price span {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.special-hotel-actions {
+  display: grid;
+  gap: 0.8rem;
+}
+
+.search-suggestions {
+  display: grid;
+  gap: 0.7rem;
+  margin: 1rem 0 1.2rem;
+}
+
+.suggestion-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.9rem 1rem;
+  border-radius: 16px;
+  border: 1px solid rgba(212, 175, 55, 0.16);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text);
+  text-align: left;
+}
+
+.suggestion-item span {
+  color: var(--muted);
+  font-size: 0.9rem;
 }
 
 .hotel-card {
