@@ -1,6 +1,7 @@
 import React, { useState } from "react";
+import { useNavigate } from "react-router-dom";
 
-export default function ContactPage({ onNavigateHome, onNavigateAbout }) {
+export default function ContactPage() {
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -8,6 +9,7 @@ export default function ContactPage({ onNavigateHome, onNavigateAbout }) {
   });
   const [submitted, setSubmitted] = useState(false);
 
+  const navigate = useNavigate();
   const handleChange = (event) => {
     const { name, value } = event.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
@@ -31,14 +33,14 @@ export default function ContactPage({ onNavigateHome, onNavigateAbout }) {
           <button
             type="button"
             className="button primary"
-            onClick={onNavigateHome}
+            onClick={() => navigate("/")}
           >
             Back to home
           </button>
           <button
             type="button"
             className="button secondary"
-            onClick={onNavigateAbout}
+            onClick={() => navigate("/about")}
           >
             About AloHub
           </button>

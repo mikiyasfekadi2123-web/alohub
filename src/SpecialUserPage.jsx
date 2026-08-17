@@ -1,113 +1,21 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { getRideEstimateFromLocation } from "./locationUtils";
+import { useNavigate } from "react-router-dom";
+import { getSpecialPageData } from "./api";
 
-const rideOptions = [
-  {
-    title: "Airport pickup",
-    description:
-      "A hotel-arranged vehicle welcomes you at the terminal and takes you directly to your stay.",
-    vehicle: "Sedan / SUV",
-    timing: "Instant pickup",
-    price: "$18",
-  },
-  {
-    title: "City transfer",
-    description:
-      "Travel from the hotel to business districts, restaurants, or conference venues in comfort.",
-    vehicle: "Premium van",
-    timing: "Flexible scheduling",
-    price: "$25",
-  },
-  {
-    title: "Hotel-to-hotel shuttle",
-    description:
-      "Move between partner properties or travel hubs with a reliable shuttle package.",
-    vehicle: "Shared shuttle",
-    timing: "Daily departures",
-    price: "$14",
-  },
-];
+export default function SpecialUserPage() {
+  const navigate = useNavigate();
+  const [pageData, setPageData] = useState({
+    rideOptions: [],
+    countryOptions: [],
+    regionOptions: [],
+    regionHotelMap: {},
+    hotelCatalog: [],
+  });
+  const [loading, setLoading] = useState(true);
 
-const countryOptions = [{ value: "ethiopia", label: "Ethiopia" }];
+  const { rideOptions, countryOptions, regionOptions, regionHotelMap, hotelCatalog } = pageData;
 
-const regionOptions = [
-  { value: "all", label: "All regions" },
-  { value: "addis-ababa", label: "Addis Ababa" },
-  { value: "oromia", label: "Oromia" },
-  { value: "amhara", label: "Amhara" },
-  { value: "tigray", label: "Tigray" },
-  { value: "sidama", label: "Sidama" },
-];
-
-const regionHotelMap = {
-  "addis-ababa": [
-    "Skyline Residence",
-    "Garden Park Suites",
-    "Golden Plaza Hotel",
-    "Aurora Palace",
-  ],
-  oromia: [
-    "Lakeview Inn",
-    "The Gilded Birch",
-    "Metro Garden Hotel",
-    "Crown Plaza Retreat",
-  ],
-  amhara: [
-    "Regal Heights",
-    "Empire Suites",
-    "Noble Crest Hotel",
-    "Amber Orchid",
-  ],
-  tigray: ["Beachside Horizon", "City Center Loft", "Velvet Garden Inn"],
-  sidama: ["Garden Park Suites", "Lakeview Inn", "Golden Plaza Hotel"],
-};
-
-const hotelCatalog = [
-  {
-    title: "Skyline Residence",
-    location: "Near Meskel Square",
-    description: "Luxury stay with airport pickup and breakfast included.",
-    basePrice: 98,
-    rating: "4.8 ★",
-  },
-  {
-    title: "Garden Park Suites",
-    location: "Bole district",
-    description: "Executive suite with city transfer and pool access.",
-    basePrice: 76,
-    rating: "4.6 ★",
-  },
-  {
-    title: "Lakeview Inn",
-    location: "Around the lakefront",
-    description: "Scenic boutique stay with local shuttle support.",
-    basePrice: 64,
-    rating: "4.5 ★",
-  },
-  {
-    title: "Golden Plaza Hotel",
-    location: "Downtown business hub",
-    description: "Business-friendly stay with concierge rides.",
-    basePrice: 82,
-    rating: "4.7 ★",
-  },
-  {
-    title: "Aurora Palace",
-    location: "Central Addis",
-    description: "Premium rooms and guided transfer service.",
-    basePrice: 152,
-    rating: "4.9 ★",
-  },
-  {
-    title: "Crown Plaza Retreat",
-    location: "South gate",
-    description: "Comfortable resort stay with flexible shuttle plans.",
-    basePrice: 92,
-    rating: "4.7 ★",
-  },
-];
-
-export default function SpecialUserPage({ onNavigateHome, onNavigateContact }) {
   const [formData, setFormData] = useState({
     name: "",
     hotel: "",
@@ -122,6 +30,13 @@ export default function SpecialUserPage({ onNavigateHome, onNavigateContact }) {
   const [selectedRideByHotel, setSelectedRideByHotel] = useState({});
   const [rideDetailsByHotel, setRideDetailsByHotel] = useState({});
   const [bookingMessages, setBookingMessages] = useState({});
+
+  useEffect(() => {
+    getSpecialPageData().then((data) => {
+      setPageData(data);
+      setLoading(false);
+    });
+  }, []);
 
   const handleChange = (event) => {
     const { name, value } = event.target;
@@ -196,6 +111,10 @@ export default function SpecialUserPage({ onNavigateHome, onNavigateContact }) {
 
   const formatPrice = (value) => `$${value}`;
 
+  if (loading) {
+    return <div className="special-page"><h2>Loading special offers...</h2></div>;
+  }
+
   return (
     <main className="special-page">
       <section className="special-hero">
@@ -210,14 +129,14 @@ export default function SpecialUserPage({ onNavigateHome, onNavigateContact }) {
           <button
             type="button"
             className="button primary"
-            onClick={onNavigateHome}
+            onClick={() => navigate("/")}
           >
             Back to home
           </button>
           <button
             type="button"
             className="button secondary"
-            onClick={onNavigateContact}
+            onClick={() => navigate("/contact")}
           >
             Contact support
           </button>
@@ -272,7 +191,7 @@ export default function SpecialUserPage({ onNavigateHome, onNavigateContact }) {
         </article>
       </section>
 
-      <section className="special-steps">
+      <section className="special-steps" id="search-hotels">
         <h2>Hotels with instant ride bundles</h2>
         <p>
           Search any hotel name or district and AloHub will suggest the best
@@ -309,35 +228,32 @@ export default function SpecialUserPage({ onNavigateHome, onNavigateContact }) {
             </select>
           </label>
         </div>
-        <label className="hotel-search-label">
-          <span>Search hotels</span>
-          <input
-            className="hotel-search-input"
-            type="search"
-            value={searchTerm}
-            onChange={(event) => setSearchTerm(event.target.value)}
-            placeholder="Try Skyline Residence or Bole"
-          />
-        </label>
-        {searchTerm ? (
-          <div className="search-suggestions">
-            {visibleHotels.length === 0 ? (
-              <div className="no-results">No hotels match that search yet.</div>
-            ) : (
-              visibleHotels.map((hotel) => (
-                <button
-                  key={hotel.title}
-                  type="button"
-                  className="suggestion-item"
-                  onClick={() => setSearchTerm(hotel.title)}
-                >
-                  <strong>{hotel.title}</strong>
-                  <span>{hotel.location}</span>
-                </button>
-              ))
-            )}
-          </div>
-        ) : null}
+        <div className="hotel-search-container">
+          <label className="hotel-search-label">
+            <span>Search hotels</span>
+            <input
+              className="hotel-search-input"
+              type="search"
+              value={searchTerm}
+              onChange={(event) => setSearchTerm(event.target.value)}
+              placeholder="Try Skyline Residence or Bole"
+            />
+          </label>
+          {searchTerm && (
+            <div className="search-suggestions">
+              {visibleHotels.length === 0 ? (
+                <div className="no-results">No hotels match that search.</div>
+              ) : (
+                visibleHotels.map((hotel) => (
+                  <div key={hotel.title} className="suggestion-item">
+                    <strong>{hotel.title}</strong>
+                    <span>{hotel.location}</span>
+                  </div>
+                ))
+              )}
+            </div>
+          )}
+        </div>
         <div className="special-hotel-list">
           {(visibleHotels.length ? visibleHotels : hotelCatalog).map(
             (hotel) => {

@@ -1,332 +1,7 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { getRideEstimateFromLocation } from "./locationUtils";
-
-const features = [
-  {
-    title: "Unified Hotel Search",
-    description:
-      "Filter accommodations by location, price, rating, and amenities in one place.",
-  },
-  {
-    title: "Instant Booking",
-    description:
-      "Choose dates, rooms, and confirm reservations without redirects.",
-  },
-  {
-    title: "Owner Portal",
-    description:
-      "Manage properties, availability, rates, and commission reports.",
-  },
-  {
-    title: "Interactive Map View",
-    description:
-      "Browse listings visually on a map near landmarks and neighborhoods.",
-  },
-];
-
-const roomCategories = [
-  {
-    label: "Couple",
-    description: "King bed, private bath, breakfast included",
-    price: "$120/night",
-  },
-  {
-    label: "Family",
-    description: "Two beds, extra space, and family-friendly amenities",
-    price: "$150/night",
-  },
-  {
-    label: "Single",
-    description: "Comfortable room for one with fast Wi-Fi",
-    price: "$80/night",
-  },
-  {
-    label: "Suite",
-    description: "Spacious suite with lounge and premium service",
-    price: "$210/night",
-  },
-];
-
-const ridePackages = [
-  {
-    title: "No ride",
-    description: "No transport add-on",
-    price: "$0",
-    priceValue: 0,
-  },
-  {
-    title: "Airport pickup",
-    description: "Hotel-arranged airport pickup",
-    price: "+$18",
-    priceValue: 18,
-  },
-  {
-    title: "City transfer",
-    description: "Comfortable ride to city landmarks",
-    price: "+$25",
-    priceValue: 25,
-  },
-  {
-    title: "Hotel shuttle",
-    description: "Shared shuttle across partner routes",
-    price: "+$14",
-    priceValue: 14,
-  },
-];
-
-const hotels = [
-  {
-    type: "Luxury hotel",
-    title: "Skyline Residence",
-    description: "Near Meskel Square · Free Wi-Fi · Breakfast included",
-    rating: "4.8 ★",
-    price: "$98/night",
-    image:
-      "https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=900&q=80",
-  },
-  {
-    type: "City resort",
-    title: "Garden Park Suites",
-    description: "Pool access · Parking · 24/7 support",
-    rating: "4.5 ★",
-    price: "$76/night",
-    image:
-      "https://images.unsplash.com/photo-1501117716987-c8e5edc3b58d?auto=format&fit=crop&w=900&q=80",
-  },
-  {
-    type: "Boutique stay",
-    title: "Lakeview Inn",
-    description: "Breakfast included · Scenic views · High-speed internet",
-    rating: "4.6 ★",
-    price: "$64/night",
-    image:
-      "https://images.unsplash.com/photo-1494526585095-c41746248156?auto=format&fit=crop&w=900&q=80",
-  },
-  {
-    type: "City hotel",
-    title: "Golden Plaza Hotel",
-    description: "Business friendly · Business center · Room service",
-    rating: "4.7 ★",
-    price: "$82/night",
-    image:
-      "https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=900&q=80",
-  },
-  {
-    type: "Resort",
-    title: "Beachside Horizon",
-    description: "Ocean views · Spa access · Outdoor pool",
-    rating: "4.9 ★",
-    price: "$130/night",
-    image:
-      "https://images.unsplash.com/photo-1484154218962-a197022b5858?auto=format&fit=crop&w=900&q=80",
-  },
-  {
-    type: "Apartment",
-    title: "City Center Loft",
-    description: "Modern studio · Close to restaurants · Fast Wi-Fi",
-    rating: "4.4 ★",
-    price: "$70/night",
-    image:
-      "https://images.unsplash.com/photo-1549187774-b4e9f7d05e70?auto=format&fit=crop&w=900&q=80",
-  },
-  {
-    type: "Luxury hotel",
-    title: "Regal Heights",
-    description: "Rooftop bar · Concierge · Fine dining",
-    rating: "4.9 ★",
-    price: "$145/night",
-    image:
-      "https://images.unsplash.com/photo-1494526585095-c41746248156?auto=format&fit=crop&w=900&q=80",
-  },
-  {
-    type: "Suites",
-    title: "Harborview Suites",
-    description: "Lakefront suites · Executive lounge · Gym",
-    rating: "4.6 ★",
-    price: "$112/night",
-    image:
-      "https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=900&q=80",
-  },
-  {
-    type: "Boutique stay",
-    title: "The Gilded Birch",
-    description: "Art-inspired rooms · Local café · Quiet street",
-    rating: "4.5 ★",
-    price: "$88/night",
-    image:
-      "https://images.unsplash.com/photo-1501117716987-c8e5edc3b58d?auto=format&fit=crop&w=900&q=80",
-  },
-  {
-    type: "City resort",
-    title: "Metro Garden Hotel",
-    description: "Central location · Rooftop pool · Shuttle service",
-    rating: "4.7 ★",
-    price: "$94/night",
-    image:
-      "https://images.unsplash.com/photo-1484154218962-a197022b5858?auto=format&fit=crop&w=900&q=80",
-  },
-  {
-    type: "Luxury hotel",
-    title: "Aurora Palace",
-    description: "Premium suites · Spa treatments · Event space",
-    rating: "4.8 ★",
-    price: "$152/night",
-    image:
-      "https://images.unsplash.com/photo-1494526585095-c41746248156?auto=format&fit=crop&w=900&q=80",
-  },
-  {
-    type: "Boutique stay",
-    title: "Velvet Garden Inn",
-    description: "Charming design · Afternoon tea · Quiet lounge",
-    rating: "4.3 ★",
-    price: "$69/night",
-    image:
-      "https://images.unsplash.com/photo-1501117716987-c8e5edc3b58d?auto=format&fit=crop&w=900&q=80",
-  },
-  {
-    type: "City resort",
-    title: "Crown Plaza Retreat",
-    description: "Fitness center · Business rooms · Free breakfast",
-    rating: "4.6 ★",
-    price: "$92/night",
-    image:
-      "https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=900&q=80",
-  },
-  {
-    type: "Luxury hotel",
-    title: "Empire Suites",
-    description: "Executive floor · Fine wines · City skyline views",
-    rating: "4.8 ★",
-    price: "$138/night",
-    image:
-      "https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=900&q=80",
-  },
-  {
-    type: "Boutique stay",
-    title: "Willow Charm House",
-    description: "Personalized service · Garden terrace · Cozy rooms",
-    rating: "4.4 ★",
-    price: "$71/night",
-    image:
-      "https://images.unsplash.com/photo-1494526585095-c41746248156?auto=format&fit=crop&w=900&q=80",
-  },
-  {
-    type: "City hotel",
-    title: "Regency Towers",
-    description: "Modern amenities · Conference rooms · Free Wi-Fi",
-    rating: "4.7 ★",
-    price: "$99/night",
-    image:
-      "https://images.unsplash.com/photo-1501117716987-c8e5edc3b58d?auto=format&fit=crop&w=900&q=80",
-  },
-  {
-    type: "Resort",
-    title: "Sunset Bay Escape",
-    description: "Beachfront location · Water sports · Pool bar",
-    rating: "4.8 ★",
-    price: "$124/night",
-    image:
-      "https://images.unsplash.com/photo-1484154218962-a197022b5858?auto=format&fit=crop&w=900&q=80",
-  },
-  {
-    type: "Luxury hotel",
-    title: "Noble Crest Hotel",
-    description: "Private balconies · Michelin dining · Concierge",
-    rating: "4.9 ★",
-    price: "$165/night",
-    image:
-      "https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=900&q=80",
-  },
-  {
-    type: "Boutique stay",
-    title: "Amber Orchid",
-    description: "Stylish lofts · Signature cocktails · City access",
-    rating: "4.6 ★",
-    price: "$81/night",
-    image:
-      "https://images.unsplash.com/photo-1501117716987-c8e5edc3b58d?auto=format&fit=crop&w=900&q=80",
-  },
-  {
-    type: "City resort",
-    title: "Palace View Hotel",
-    description: "Bridge views · Spa treatments · Luxury suites",
-    rating: "4.7 ★",
-    price: "$108/night",
-    image:
-      "https://images.unsplash.com/photo-1494526585095-c41746248156?auto=format&fit=crop&w=900&q=80",
-  },
-  {
-    type: "City hotel",
-    title: "Pearl Avenue Suites",
-    description: "Central location · City tours · Free parking",
-    rating: "4.5 ★",
-    price: "$88/night",
-    image:
-      "https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=900&q=80",
-  },
-];
-
-const countryOptions = [{ value: "ethiopia", label: "Ethiopia" }];
-
-const regionOptions = [
-  { value: "all", label: "All regions" },
-  { value: "addis-ababa", label: "Addis Ababa" },
-  { value: "afar", label: "Afar" },
-  { value: "amhara", label: "Amhara" },
-  { value: "benishangul", label: "Benishangul-Gumuz" },
-  { value: "dire-dawa", label: "Dire Dawa" },
-  { value: "gambela", label: "Gambela" },
-  { value: "harari", label: "Harari" },
-  { value: "oromia", label: "Oromia" },
-  { value: "somali", label: "Somali" },
-  { value: "south", label: "South Ethiopia" },
-  { value: "tigray", label: "Tigray" },
-  { value: "sidama", label: "Sidama" },
-];
-
-const regionHotelMap = {
-  "addis-ababa": [
-    "Skyline Residence",
-    "Garden Park Suites",
-    "Golden Plaza Hotel",
-    "Aurora Palace",
-    "Regency Towers",
-    "Pearl Avenue Suites",
-  ],
-  afar: ["Sunset Bay Escape", "Beachside Horizon", "Noble Crest Hotel"],
-  amhara: [
-    "Regal Heights",
-    "Empire Suites",
-    "Noble Crest Hotel",
-    "Amber Orchid",
-    "Sunset Bay Escape",
-  ],
-  benishangul: ["City Center Loft", "Willow Charm House", "Velvet Garden Inn"],
-  "dire-dawa": [
-    "Golden Plaza Hotel",
-    "Metro Garden Hotel",
-    "Pearl Avenue Suites",
-  ],
-  gambela: ["Lakeview Inn", "Garden Park Suites", "Crown Plaza Retreat"],
-  harari: ["Aurora Palace", "Regency Towers", "Palace View Hotel"],
-  oromia: [
-    "Lakeview Inn",
-    "The Gilded Birch",
-    "Metro Garden Hotel",
-    "Crown Plaza Retreat",
-    "Willow Charm House",
-    "Harborview Suites",
-  ],
-  somali: ["Palace View Hotel", "Harborview Suites", "Crown Plaza Retreat"],
-  south: ["The Gilded Birch", "Amber Orchid", "Skyline Residence"],
-  tigray: [
-    "Beachside Horizon",
-    "City Center Loft",
-    "Velvet Garden Inn",
-    "Palace View Hotel",
-  ],
-  sidama: ["Garden Park Suites", "Lakeview Inn", "Golden Plaza Hotel"],
-};
+import { useNavigate } from "react-router-dom";
+import { getHomePageData } from "./api";
 
 const regionSpotlights = {
   all: {
@@ -412,16 +87,20 @@ const regionSpotlights = {
 const discountText =
   "Book on AloHub and get 2% cash back or an online discount on every reservation.";
 
-const hotelsWithRooms = hotels.map((hotel) => ({
-  ...hotel,
-  rooms: roomCategories,
-}));
+export default function HomePage() {
+  const navigate = useNavigate();
+  const [pageData, setPageData] = useState({
+    features: [],
+    ridePackages: [],
+    hotels: [],
+    countryOptions: [],
+    regionOptions: [],
+    regionHotelMap: {},
+  });
+  const [loading, setLoading] = useState(true);
 
-export default function HomePage({
-  onNavigateAbout,
-  onNavigateContact,
-  onNavigateSpecial,
-}) {
+  const { features, ridePackages, hotels, countryOptions, regionOptions, regionHotelMap } = pageData;
+
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedCountry, setSelectedCountry] = useState("ethiopia");
   const [selectedRegion, setSelectedRegion] = useState("all");
@@ -439,7 +118,15 @@ export default function HomePage({
   const [registrationSubmitted, setRegistrationSubmitted] = useState(false);
   const [reservationMessages, setReservationMessages] = useState({});
 
-  const filteredHotels = hotelsWithRooms.filter((hotel) => {
+  useEffect(() => {
+    getHomePageData().then((data) => {
+      setPageData(data);
+      setLoading(false);
+    });
+  }, []);
+
+
+  const filteredHotels = hotels.filter((hotel) => {
     const query = searchQuery.trim().toLowerCase();
     const matchesQuery =
       !query ||
@@ -534,8 +221,12 @@ export default function HomePage({
       ...prev,
       [hotelTitle]: `${hotel.title} reserved with ${selectedRide} for $${getTotalPrice(hotel)}/night.`,
     }));
-    onNavigateSpecial();
+      navigate("/special");
   };
+
+  if (loading) {
+    return <div className="homepage"><h2>Loading hotels...</h2></div>;
+  }
 
   return (
     <main className="homepage">
@@ -555,14 +246,14 @@ export default function HomePage({
             <button
               type="button"
               className="button secondary"
-              onClick={onNavigateSpecial}
+              onClick={() => navigate("/special")}
             >
               Special traveler ride
             </button>
             <button
               type="button"
               className="button secondary"
-              onClick={onNavigateContact}
+              onClick={() => navigate("/contact")}
             >
               Contact us
             </button>

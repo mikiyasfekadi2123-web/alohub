@@ -1,4 +1,5 @@
 import React from "react";
+import { useNavigate } from "react-router-dom";
 
 const highlights = [
   {
@@ -63,7 +64,8 @@ function InstagramIcon() {
   );
 }
 
-export default function AboutPage({ onNavigateHome, onNavigateContact }) {
+export default function AboutPage() {
+  const navigate = useNavigate();
   return (
     <main className="about-page">
       <section className="about-hero">
@@ -78,14 +80,14 @@ export default function AboutPage({ onNavigateHome, onNavigateContact }) {
           <button
             type="button"
             className="button primary"
-            onClick={onNavigateHome}
+            onClick={() => navigate("/")}
           >
             Back to home
           </button>
           <button
             type="button"
             className="button secondary"
-            onClick={onNavigateContact}
+            onClick={() => navigate("/contact")}
           >
             Contact us
           </button>
