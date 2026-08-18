@@ -87,7 +87,8 @@ const regionSpotlights = {
 const discountText =
   "Book on AloHub and get 2% cash back or an online discount on every reservation.";
 
-export default function HomePage() {
+export default function HomePage({ hotels: propHotels }) {
+  // Receive hotels as a prop, rename to avoid conflict
   const navigate = useNavigate();
   const [pageData, setPageData] = useState({
     features: [],
@@ -99,23 +100,12 @@ export default function HomePage() {
   });
   const [loading, setLoading] = useState(true);
 
-  const { features, ridePackages, hotels, countryOptions, regionOptions, regionHotelMap } = pageData;
+  const { features, countryOptions, regionOptions, regionHotelMap } = pageData;
 
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedCountry, setSelectedCountry] = useState("ethiopia");
   const [selectedRegion, setSelectedRegion] = useState("all");
   const [selectedRooms, setSelectedRooms] = useState({});
-  const [selectedRides, setSelectedRides] = useState({});
-  const [rideDetailsByHotel, setRideDetailsByHotel] = useState({});
-  const [registrationForm, setRegistrationForm] = useState({
-    name: "",
-    email: "",
-    phone: "",
-    nationalId: "",
-    dob: "",
-    country: "",
-  });
-  const [registrationSubmitted, setRegistrationSubmitted] = useState(false);
   const [reservationMessages, setReservationMessages] = useState({});
 
   useEffect(() => {
@@ -125,8 +115,8 @@ export default function HomePage() {
     });
   }, []);
 
-
-  const filteredHotels = hotels.filter((hotel) => {
+  // Use propHotels for filtering
+  const filteredHotels = propHotels.filter((hotel) => {
     const query = searchQuery.trim().toLowerCase();
     const matchesQuery =
       !query ||
@@ -143,18 +133,6 @@ export default function HomePage() {
   const currentRegionSpotlight =
     regionSpotlights[selectedRegion] || regionSpotlights.all;
 
-  const handleRegistrationSubmit = (event) => {
-    event.preventDefault();
-    setRegistrationSubmitted(true);
-  };
-
-  const handleRegistrationChange = (field, value) => {
-    setRegistrationForm((prev) => ({
-      ...prev,
-      [field]: value,
-    }));
-  };
-
   const parseRoomPrice = (priceLabel) =>
     Number.parseInt(priceLabel.replace(/\D/g, ""), 10) || 0;
 
@@ -164,51 +142,10 @@ export default function HomePage() {
     return room ? parseRoomPrice(room.price) : 0;
   };
 
-  const getSelectedRidePrice = (hotelTitle) => {
-    const selectedRide = selectedRides[hotelTitle];
-    const ride = ridePackages.find((entry) => entry.title === selectedRide);
-    return ride ? ride.priceValue : 0;
-  };
-
-  const updateRideDetail = (hotelTitle, field, value) => {
-    setRideDetailsByHotel((prev) => ({
-      ...prev,
-      [hotelTitle]: {
-        ...(prev[hotelTitle] || {}),
-        [field]: value,
-      },
-    }));
-  };
-
-  const getRideEstimate = (hotelTitle) => {
-    const rideDetails = rideDetailsByHotel[hotelTitle] || {};
-    const estimate = getRideEstimateFromLocation(
-      hotelTitle,
-      rideDetails.pickup || "",
-    );
-
-    const manualDistance = Number(rideDetails.distanceKm);
-    const manualTravelTime = Number(rideDetails.travelTime);
-
-    return {
-      ...estimate,
-      distanceKm: manualDistance || estimate.distanceKm,
-      travelTime: manualTravelTime || estimate.travelTime,
-      timeFare: (manualTravelTime || estimate.travelTime) * 2,
-      distanceFare: (manualDistance || estimate.distanceKm) * 30,
-      totalFare:
-        120 +
-        (manualTravelTime || estimate.travelTime) * 2 +
-        (manualDistance || estimate.distanceKm) * 30,
-    };
-  };
-
-  const getTotalPrice = (hotel) =>
-    getSelectedRoomPrice(hotel) + getSelectedRidePrice(hotel.title);
+  const getTotalPrice = (hotel) => getSelectedRoomPrice(hotel);
 
   const handleReserveStay = (hotelTitle, hotel) => {
     const selectedRoom = selectedRooms[hotelTitle];
-    const selectedRide = selectedRides[hotelTitle] || "No ride";
     if (!selectedRoom) {
       setReservationMessages((prev) => ({
         ...prev,
@@ -217,15 +154,22 @@ export default function HomePage() {
       return;
     }
 
-    setReservationMessages((prev) => ({
-      ...prev,
-      [hotelTitle]: `${hotel.title} reserved with ${selectedRide} for $${getTotalPrice(hotel)}/night.`,
-    }));
-      navigate("/special");
+    // Redirect to a payment page with hotel and room details
+    navigate("/payment", {
+      state: {
+        hotel: hotel,
+        room: selectedRoom,
+        price: getTotalPrice(hotel),
+      },
+    });
   };
 
   if (loading) {
-    return <div className="homepage"><h2>Loading hotels...</h2></div>;
+    return (
+      <div className="homepage">
+        <h2>Loading hotels...</h2>
+      </div>
+    );
   }
 
   return (
@@ -290,89 +234,6 @@ export default function HomePage() {
               <input type="text" placeholder="e.g. $30 - $120" />
             </label>
             <button type="submit">Search listings</button>
-          </form>
-        </div>
-      </section>
-
-      <section className="registration-panel" id="register">
-        <div className="search-panel-inner">
-          <h2>Customer registration</h2>
-          <p>
-            Register once to book faster, save your details, and access your
-            booking history.
-          </p>
-          <form className="search-form" onSubmit={handleRegistrationSubmit}>
-            <label>
-              Full name
-              <input
-                type="text"
-                value={registrationForm.name}
-                onChange={(event) =>
-                  handleRegistrationChange("name", event.target.value)
-                }
-                placeholder="Your full name"
-              />
-            </label>
-            <label>
-              Email address
-              <input
-                type="email"
-                value={registrationForm.email}
-                onChange={(event) =>
-                  handleRegistrationChange("email", event.target.value)
-                }
-                placeholder="you@example.com"
-              />
-            </label>
-            <label>
-              Phone number
-              <input
-                type="tel"
-                value={registrationForm.phone}
-                onChange={(event) =>
-                  handleRegistrationChange("phone", event.target.value)
-                }
-                placeholder="+251 9XX XXX XXX"
-              />
-            </label>
-            <label>
-              National ID
-              <input
-                type="text"
-                value={registrationForm.nationalId}
-                onChange={(event) =>
-                  handleRegistrationChange("nationalId", event.target.value)
-                }
-                placeholder="ID number"
-              />
-            </label>
-            <label>
-              Date of birth
-              <input
-                type="date"
-                value={registrationForm.dob}
-                onChange={(event) =>
-                  handleRegistrationChange("dob", event.target.value)
-                }
-              />
-            </label>
-            <label>
-              Country
-              <input
-                type="text"
-                value={registrationForm.country}
-                onChange={(event) =>
-                  handleRegistrationChange("country", event.target.value)
-                }
-                placeholder="Country"
-              />
-            </label>
-            <button type="submit">Create account</button>
-            {registrationSubmitted && (
-              <div className="success-message">
-                Registration saved. You can now book a stay faster with AloHub.
-              </div>
-            )}
           </form>
         </div>
       </section>
@@ -488,94 +349,6 @@ export default function HomePage() {
                       );
                     })}
                   </div>
-                  <label className="ride-select-label">
-                    <span>Ride service</span>
-                    <select
-                      className="ride-select"
-                      value={selectedRides[hotel.title] || "No ride"}
-                      onChange={(event) =>
-                        setSelectedRides((prev) => ({
-                          ...prev,
-                          [hotel.title]: event.target.value,
-                        }))
-                      }
-                    >
-                      {ridePackages.map((ride) => (
-                        <option key={ride.title} value={ride.title}>
-                          {ride.title} {ride.price}
-                        </option>
-                      ))}
-                    </select>
-                  </label>
-                  <label className="ride-select-label">
-                    <span>Pickup location</span>
-                    <input
-                      className="ride-select"
-                      value={rideDetailsByHotel[hotel.title]?.pickup || ""}
-                      onChange={(event) =>
-                        updateRideDetail(
-                          hotel.title,
-                          "pickup",
-                          event.target.value,
-                        )
-                      }
-                      placeholder="Airport, station, or hotel gate"
-                    />
-                  </label>
-                  <div className="ride-calc-grid">
-                    <label className="ride-input-inline">
-                      <span>Travel time (min)</span>
-                      <input
-                        type="number"
-                        min="0"
-                        value={
-                          rideDetailsByHotel[hotel.title]?.travelTime || ""
-                        }
-                        onChange={(event) =>
-                          updateRideDetail(
-                            hotel.title,
-                            "travelTime",
-                            event.target.value,
-                          )
-                        }
-                      />
-                    </label>
-                    <label className="ride-input-inline">
-                      <span>Distance (km)</span>
-                      <input
-                        type="number"
-                        min="0"
-                        step="0.5"
-                        value={
-                          rideDetailsByHotel[hotel.title]?.distanceKm || ""
-                        }
-                        onChange={(event) =>
-                          updateRideDetail(
-                            hotel.title,
-                            "distanceKm",
-                            event.target.value,
-                          )
-                        }
-                      />
-                    </label>
-                  </div>
-                  <div className="ride-price-summary">
-                    <span>Base fare: 120 birr</span>
-                    <span>
-                      Travel time: {getRideEstimate(hotel.title).timeFare} birr
-                    </span>
-                    <span>
-                      Distance: {getRideEstimate(hotel.title).distanceFare} birr
-                    </span>
-                    <strong>
-                      Estimated ride price:{" "}
-                      {getRideEstimate(hotel.title).totalFare} birr
-                    </strong>
-                    <small>
-                      Room service selected:{" "}
-                      {selectedRooms[hotel.title] || "Choose a room"}
-                    </small>
-                  </div>
                   <div className="hotel-card-footer">
                     <span>{hotel.rating}</span>
                     {selectedRooms[hotel.title] ? (
@@ -589,8 +362,7 @@ export default function HomePage() {
                           }
                         </span>
                         <span className="discount-note">
-                          Ride add-on {selectedRides[hotel.title] || "No ride"}{" "}
-                          · total ${getTotalPrice(hotel)}/night
+                          Total ${getTotalPrice(hotel)}/night
                         </span>
                       </div>
                     ) : (
@@ -605,7 +377,7 @@ export default function HomePage() {
                     onClick={() => handleReserveStay(hotel.title, hotel)}
                     disabled={!selectedRooms[hotel.title]}
                   >
-                    Reserve stay with ride
+                    Reserve Stay
                   </button>
                   {reservationMessages[hotel.title] ? (
                     <div className="success-message">

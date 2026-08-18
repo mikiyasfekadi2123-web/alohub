@@ -1,130 +1,264 @@
-import React, { useState } from "react";
-import { useNavigate } from "react-router-dom";
-import OwnerAuth from "./OwnerAuth";
+import React, { useState, useMemo } from "react";
+import OwnerAuth from "./OwnerAuth.jsx";
 
-// Mock data for the owner portal
-const ownerData = {
-  earnings: {
-    total: 7850,
-    month: 1200,
-    commission: 157,
-  },
-  bookings: [
-    { id: "BK001", guest: "John D.", hotel: "Skyline Residence", dates: "Aug 18-20", total: 450 },
-    { id: "BK002", guest: "Jane S.", hotel: "Skyline Residence", dates: "Aug 22-25", total: 680 },
-    { id: "BK003", guest: "Mike R.", hotel: "Skyline Residence", dates: "Sep 01-03", total: 510 },
-  ],
-  properties: [
-    { name: "Skyline Residence", status: "Listed", rooms: 25, rate: "$98/night" },
-    { name: "Downtown Suites", status: "Pending", rooms: 15, rate: "$75/night" },
-  ],
-};
+export default function OwnerPortal({
+  hotels,
+  orders,
+  onUpdateStatus,
+  onUpdateHotelInfo,
+}) {
+  const [isAuthenticated, setIsAuthenticated] = useState(false);
+  const [selectedHotel, setSelectedHotel] = useState(null);
+  const [isEditing, setIsEditing] = useState(false);
+  const [editableHotel, setEditableHotel] = useState(null);
+  const [filterStatus, setFilterStatus] = useState("All");
 
-export default function OwnerPortal() {
-  const [isLoggedIn, setIsLoggedIn] = useState(false);
-  const navigate = useNavigate();
-
-  const handleAuthSuccess = () => {
-    setIsLoggedIn(true);
+  const handleAuthSuccess = (hotel) => {
+    setIsAuthenticated(true);
+    setSelectedHotel(hotel);
+    setEditableHotel(hotel); // Initialize editable state
   };
 
   const handleLogout = () => {
-    setIsLoggedIn(false);
+    setIsAuthenticated(false);
+    setSelectedHotel(null);
+    setEditableHotel(null);
   };
 
-  if (!isLoggedIn) {
+  const handleAcceptOrder = (orderId) => {
+    onUpdateStatus(orderId, "Accepted");
+  };
+
+  const handleDeclineOrder = (orderId) => {
+    onUpdateStatus(orderId, "Declined");
+  };
+
+  const handleHotelChange = (field, value) => {
+    setEditableHotel((prev) => ({ ...prev, [field]: value }));
+  };
+
+  const handleSave = () => {
+    // Update the hotel in the global state (App.jsx)
+    onUpdateHotelInfo(editableHotel);
+    // Also update local state
+    setSelectedHotel(editableHotel);
+    setIsEditing(false);
+  };
+
+  const handleSendMessage = (customerName, customerPhone) => {
+    alert(
+      `Sending message to ${customerName} at ${customerPhone}: "Your booking status has been updated."`,
+    );
+    // In a real app, this would be an API call to send an SMS/email/in-app message
+  };
+
+  const dashboardStats = useMemo(() => {
+    const completedOrders = orders.filter((o) => o.status === "Accepted");
+    const pendingOrders = orders.filter((o) => o.status === "Pending");
+    const totalRevenue = completedOrders.reduce(
+      (sum, order) => sum + order.totalPrice,
+      0,
+    );
+    const totalCommission = totalRevenue * 0.1; // 10% commission
+
+    return {
+      newOrders: pendingOrders.length,
+      completedOrders: completedOrders.length,
+      totalRevenue: totalRevenue.toFixed(2),
+      totalCommission: totalCommission.toFixed(2),
+    };
+  }, [orders]);
+
+  const filteredOrders = useMemo(() => {
+    if (filterStatus === "All") {
+      return orders;
+    }
+    // Filter orders specific to the selected hotel
+    return orders.filter(
+      (order) =>
+        order.hotelTitle === selectedHotel.title &&
+        order.status === filterStatus,
+    );
+  }, [orders, filterStatus]);
+
+  if (!isAuthenticated || !selectedHotel) {
     return <OwnerAuth onAuthSuccess={handleAuthSuccess} />;
   }
 
   return (
-    <main className="owner-portal-page">
-      <section className="owner-hero">
-        <p className="eyebrow">Hotel Owner Portal</p>
-        <h1>Welcome, Hotel Manager</h1>
-        <p className="hero-text">
-          Manage your properties, track bookings, and view your earnings from one dashboard.
-        </p>
-        <div className="hero-actions">
-          <button type="button" className="button secondary" onClick={() => navigate("/")}>
-            Back to Main Site
-          </button>
-          <button type="button" className="button secondary" onClick={handleLogout}>
+    <main className="owner-portal">
+      <section className="owner-dashboard">
+        <div className="dashboard-header">
+          <h2>Dashboard: {selectedHotel.title}</h2>
+          <button onClick={handleLogout} className="button secondary">
             Logout
           </button>
         </div>
-      </section>
 
-      <section className="owner-dashboard-grid">
-        <article className="dashboard-card">
-          <h3>Total Earnings</h3>
-          <p className="stat">${ownerData.earnings.total.toLocaleString()}</p>
-          <small>All-time revenue from bookings</small>
-        </article>
-        <article className="dashboard-card">
-          <h3>This Month</h3>
-          <p className="stat">${ownerData.earnings.month.toLocaleString()}</p>
-          <small>Revenue for August 2026</small>
-        </article>
-        <article className="dashboard-card">
-          <h3>Commission Owed</h3>
-          <p className="stat">${ownerData.earnings.commission.toLocaleString()}</p>
-          <small>2% of total earnings</small>
-        </article>
-      </section>
+        <div className="dashboard-stats-grid">
+          <div className="stat-card">
+            <h4>New Orders</h4>
+            <p>{dashboardStats.newOrders}</p>
+          </div>
+          <div className="stat-card">
+            <h4>Completed Orders</h4>
+            <p>{dashboardStats.completedOrders}</p>
+          </div>
+          <div className="stat-card">
+            <h4>Total Revenue</h4>
+            <p>${dashboardStats.totalRevenue}</p>
+          </div>
+          <div className="stat-card">
+            <h4>Commission Paid</h4>
+            <p>${dashboardStats.totalCommission}</p>
+          </div>
+        </div>
 
-      <section className="owner-section-panel">
-        <h2>Recent Bookings</h2>
-        <p>A summary of the latest reservations made for your properties.</p>
-        <table className="owner-table">
-          <thead>
-            <tr>
-              <th>Booking ID</th>
-              <th>Guest</th>
-              <th>Hotel</th>
-              <th>Dates</th>
-              <th>Total</th>
-            </tr>
-          </thead>
-          <tbody>
-            {ownerData.bookings.map((booking) => (
-              <tr key={booking.id}>
-                <td>{booking.id}</td>
-                <td>{booking.guest}</td>
-                <td>{booking.hotel}</td>
-                <td>{booking.dates}</td>
-                <td>${booking.total}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </section>
+        <div className="dashboard-content-grid">
+          <div className="content-card">
+            <h3>Manage Hotel Information</h3>
+            {isEditing ? (
+              <div className="edit-hotel-form">
+                <label>
+                  Hotel Name
+                  <input
+                    type="text"
+                    value={editableHotel.title}
+                    onChange={(e) => handleHotelChange("title", e.target.value)}
+                  />
+                </label>
+                <label>
+                  Base Price ($/night)
+                  <input
+                    type="number"
+                    value={editableHotel.basePrice}
+                    onChange={(e) =>
+                      handleHotelChange("basePrice", parseFloat(e.target.value))
+                    }
+                  />
+                </label>
+                <div className="edit-actions">
+                  <button onClick={handleSave} className="button primary">
+                    Save
+                  </button>
+                  <button
+                    onClick={() => setIsEditing(false)}
+                    className="button secondary"
+                  >
+                    Cancel
+                  </button>
+                </div>
+              </div>
+            ) : (
+              <div className="hotel-info-display">
+                <p>
+                  <strong>Location:</strong> {selectedHotel.location}
+                </p>
+                <p>
+                  <strong>Base Price:</strong> ${selectedHotel.basePrice}/night
+                </p>
+                <button onClick={() => setIsEditing(true)} className="button">
+                  Edit Information
+                </button>
+              </div>
+            )}
+          </div>
 
-      <section className="owner-section-panel">
-        <h2>My Properties</h2>
-        <p>Manage your listed hotels and add new ones.</p>
-        <table className="owner-table">
-          <thead>
-            <tr>
-              <th>Property Name</th>
-              <th>Status</th>
-              <th>Rooms</th>
-              <th>Base Rate</th>
-              <th>Actions</th>
-            </tr>
-          </thead>
-          <tbody>
-            {ownerData.properties.map((prop) => (
-              <tr key={prop.name}>
-                <td>{prop.name}</td>
-                <td><span className={`status-pill ${prop.status.toLowerCase()}`}>{prop.status}</span></td>
-                <td>{prop.rooms}</td>
-                <td>{prop.rate}</td>
-                <td><button className="button-small">Edit</button></td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-        <button className="button primary" style={{ marginTop: '1rem' }}>Add New Property</button>
+          <div className="content-card orders-section">
+            <div className="orders-header">
+              <h3>Incoming Orders</h3>
+              <div className="order-filter-buttons">
+                <button
+                  className={filterStatus === "All" ? "active" : ""}
+                  onClick={() => setFilterStatus("All")}
+                >
+                  All
+                </button>
+                <button
+                  className={filterStatus === "Pending" ? "active" : ""}
+                  onClick={() => setFilterStatus("Pending")}
+                >
+                  Pending
+                </button>
+                <button
+                  className={filterStatus === "Accepted" ? "active" : ""}
+                  onClick={() => setFilterStatus("Accepted")}
+                >
+                  Accepted
+                </button>
+                <button
+                  className={filterStatus === "Declined" ? "active" : ""}
+                  onClick={() => setFilterStatus("Declined")}
+                >
+                  Declined
+                </button>
+              </div>
+            </div>
+            <div className="order-list">
+              {filteredOrders.length > 0 ? (
+                filteredOrders.map((order) => (
+                  // Only show orders for the currently selected hotel
+                  <div key={order.id} className="order-card">
+                    <div className="order-card-header">
+                      <h4>{order.customerName}</h4>
+                      <span
+                        className={`status-pill status-${order.status.toLowerCase()}`}
+                      >
+                        {order.status}
+                      </span>
+                    </div>
+                    <div className="order-card-body">
+                      <p>
+                        <strong>Room:</strong> {order.roomType}
+                      </p>
+                      <p>
+                        <strong>Check-in:</strong> {order.checkIn}
+                      </p>
+                      <p>
+                        <strong>Phone:</strong> {order.customerPhone || "N/A"}
+                      </p>
+                      <p>
+                        <strong>Booking ID:</strong> {order.id}
+                      </p>
+                    </div>
+                    {order.status === "Pending" && (
+                      <div className="order-actions">
+                        <button
+                          onClick={() => handleAcceptOrder(order.id)}
+                          className="button primary small"
+                        >
+                          Accept
+                        </button>
+                        <button
+                          onClick={() => handleDeclineOrder(order.id)}
+                          className="button danger small"
+                        >
+                          Decline
+                        </button>
+                        <button
+                          onClick={() =>
+                            handleSendMessage(
+                              order.customerName,
+                              order.customerPhone,
+                            )
+                          }
+                          className="button secondary small"
+                        >
+                          Message Customer
+                        </button>
+                      </div>
+                    )}
+                  </div>
+                ))
+              ) : (
+                <p>
+                  No {filterStatus !== "All" ? filterStatus.toLowerCase() : ""}{" "}
+                  orders found.
+                </p>
+              )}
+            </div>
+          </div>
+        </div>
       </section>
     </main>
   );
